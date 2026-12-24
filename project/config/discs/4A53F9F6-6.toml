@@ -1,0 +1,5 @@
+# Functions reached only through pointers. Written by tools/find_functions.py.
+
+[functions]
+0x82177920 = {}
+0x823A5E50 = {}

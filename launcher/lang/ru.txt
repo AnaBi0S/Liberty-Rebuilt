@@ -1,0 +1,703 @@
+# Russian. An English text of the launcher, then its translation on a line that starts with a tab.
+# {0}, {1} are filled in by the launcher. \n is a new line, \\ a backslash. build.ps1 reports texts without a translation.
+
+Launcher
+	Лаунчер
+Minimize
+	Свернуть
+Maximize
+	Развернуть
+Close
+	Закрыть
+Home
+	Главная
+Install
+	Установка
+Saves
+	Сохранения
+Mods
+	Моды
+Help
+	Помощь
+About
+	О программе
+Settings
+	Настройки
+The installation is running. Stop it and close the launcher?\nYou can continue later from the same place.
+	Идёт установка. Остановить её и закрыть лаунчер?\nПродолжить можно будет с того же места.
+
+# Home
+The Xbox 360 version of the game, statically recompiled for Windows
+	Статическая рекомпиляция версии для Xbox 360 под Windows
+Install the game
+	Установить игру
+The game is running
+	Игра запущена
+Play
+	Играть
+Game folder
+	Папка игры
+The last run ended with an error
+	Прошлый запуск закончился ошибкой
+Exit code {0}. The reason is at the end of the log.
+	Код завершения {0}. Причина записана в конце журнала.
+Open log
+	Открыть журнал
+Not installed
+	Не установлена
+You need your own disc image in the .iso format.
+	Нужен ваш образ диска в формате .iso.
+Installed
+	Установлена
+Disc version {0} · Media ID {1} · {2} · built {3}
+	Версия диска {0} · Media ID {1} · {2} · собрана {3}
+all regions
+	все регионы
+America
+	Америка
+Europe
+	Европа
+Asia
+	Азия
+unknown region
+	регион неизвестен
+Nobody has tried this version of the disc here yet. If something does not work, please report it on GitHub.
+	Эту версию диска здесь ещё никто не проверял. Если что-то не работает, сообщите об этом на GitHub.
+Played: {0} min
+	В игре {0} мин
+Played: {0} h
+	В игре {0} ч
+Last run: {0}
+	Последний запуск: {0}
+You have not started the game from here yet.
+	Вы ещё не запускали игру отсюда.
+Shortcut
+	Ярлык
+The launcher on the desktop.
+	Лаунчер на рабочем столе.
+Create shortcut
+	Создать ярлык
+The shortcut “{0}” is on the desktop.
+	Ярлык «{0}» создан на рабочем столе.
+
+# Updates
+Version {0} is ready
+	Версия {0} готова
+The launcher restarts. Saves and settings stay as they are.
+	Лаунчер перезапустится. Сохранения и настройки не изменятся.
+Restart and update
+	Обновить и перезапустить
+What is new
+	Что нового
+Version {0} is out
+	Вышла версия {0}
+This folder is a git repository, so the launcher does not replace its files. Run git pull.
+	Эта папка — репозиторий git, поэтому лаунчер не заменяет в ней файлы. Выполните git pull.
+Rebuild the game
+	Пересоберите игру
+The update changed the fixes for the game. They work after a rebuild, which takes a few minutes.
+	Обновление изменило исправления для игры. Они заработают после сборки, она займёт несколько минут.
+Rebuild
+	Собрать
+Updates
+	Обновления
+Check automatically
+	Проверять автоматически
+The launcher asks GitHub for a new version at the start and downloads it. Nothing about you is sent.
+	При запуске лаунчер узнаёт на GitHub о новой версии и скачивает её. Сведения о вас не отправляются.
+Version {0}
+	Версия {0}
+Check now
+	Проверить
+Not checked yet.
+	Ещё не проверено.
+Checking…
+	Проверяю…
+Downloading version {0}…
+	Скачиваю версию {0}…
+You have the latest version.
+	У вас последняя версия.
+Version {0} is downloaded and will be installed at the next start.
+	Версия {0} скачана и установится при следующем запуске.
+Could not check for updates: {0}
+	Не удалось проверить обновления: {0}
+The update could not be installed, the previous version stays: {0}
+	Обновление не установилось, осталась прежняя версия: {0}
+The release has no file for the launcher.
+	В выпуске нет файла для лаунчера.
+The download is damaged.
+	Скачанный файл повреждён.
+The archive contains a file that does not belong there: {0}
+	В архиве посторонний файл: {0}
+
+# Install
+The launcher takes the files from your disc image, translates the code of the game into C++ and builds a program for Windows on this computer.
+	Лаунчер берёт файлы с вашего образа диска, переводит код игры в C++ и собирает программу для Windows на этом компьютере.
+Disc image
+	Образ диска
+The files of the game are extracted already. The image is needed only to extract them again or to change the version of the disc.
+	Файлы игры уже извлечены. Образ нужен, только чтобы извлечь их заново или сменить версию диска.
+The .iso file of your own copy of Grand Theft Auto IV for Xbox 360, any region.
+	Файл .iso вашей копии Grand Theft Auto IV для Xbox 360, регион любой.
+Choose…
+	Выбрать…
+Xbox 360 disc image (*.iso)|*.iso|All files|*.*
+	Образ диска Xbox 360 (*.iso)|*.iso|Все файлы|*.*
+All threads ({0})
+	Все потоки ({0})
+{0} threads
+	{0} потоков
+Load during the build
+	Нагрузка при сборке
+Fewer threads take longer, but the computer stays usable.
+	Меньше потоков — дольше сборка, но компьютером можно пользоваться.
+Progress
+	Ход установки
+Stop
+	Остановить
+Build again
+	Собрать заново
+Logs
+	Журналы
+The game is installed.
+	Игра установлена.
+Not installed yet.
+	Ещё не установлено.
+Check
+	Проверка
+Tools, free space and the disc image
+	Инструменты, свободное место и образ диска
+Game files
+	Файлы игры
+Extracting the contents of the image
+	Извлечение содержимого образа
+Recompilation
+	Рекомпиляция
+Translating the PowerPC code of default.xex into C++
+	Перевод кода PowerPC из default.xex в C++
+Build
+	Сборка
+Compiling the program for Windows
+	Компиляция программы для Windows
+Preparation
+	Подготовка
+Game folder and settings
+	Папка игры и настройки
+Starting
+	Начинаю
+Done. The game is installed.
+	Готово. Игра установлена.
+Stopped. You can continue from the same place.
+	Остановлено. Продолжить можно с того же места.
+Error in the step “{0}”
+	Ошибка на этапе «{0}»
+The tools folder has no CMake, Ninja or llvm-mingw.
+	В папке tools нет CMake, Ninja или llvm-mingw.
+The sdk folder has no rexglue.exe.
+	В папке sdk нет rexglue.exe.
+The project folder has no {0}.
+	В папке project нет {0}.
+The image has no default.xex.
+	В образе нет default.xex.
+There are no game files yet: choose an .iso image.
+	Файлов игры ещё нет: укажите образ .iso.
+This is another game (Title ID {0}). Grand Theft Auto IV (545407F2) is needed.
+	Это другая игра (Title ID {0}), а нужна Grand Theft Auto IV (545407F2).
+Not enough space: {0} needed, {1} free.
+	Не хватает места: нужно {0}, свободно {1}.
+{0} of {1} · {2}
+	{0} из {1} · {2}
+Finding the functions for the fixes
+	Поиск функций для исправлений
+Setting up CMake
+	Настройка CMake
+File {0} of {1}
+	Файл {0} из {1}
+File {0} of {1} · about {2} min left
+	Файл {0} из {1} · осталось около {2} мин
+A new version of the disc: looking for functions that the game hides
+	Новая версия диска: ищу функции, которые игра вызывает скрытно
+The build ended without {0}. See logs\\build.log.
+	Сборка закончилась, но {0} не появился. См. logs\\build.log.
+{0} ended with code {1}. Details are in logs\\{2}.
+	{0} завершился с кодом {1}. Подробности в logs\\{2}.
+{0} GB
+	{0} ГБ
+{0} MB
+	{0} МБ
+{0} KB
+	{0} КБ
+default.xex is damaged or is not an XEX2 file.
+	default.xex повреждён или это не XEX2.
+default.xex has no information about the game.
+	В default.xex нет сведений об игре.
+This is not an Xbox 360 disc image: there is no XDVDFS file system.
+	Это не образ диска Xbox 360: файловая система XDVDFS не найдена.
+The image ends too early.
+	Образ обрывается раньше времени.
+The image has a damaged folder.
+	Повреждённый каталог в образе.
+The image has a file with a forbidden name: {0}
+	Недопустимое имя файла в образе: {0}
+The image ends inside the file {0}
+	Образ обрывается на файле {0}
+
+# Saves
+Saves are in the folder game\\user. Make a copy before you install again and before you add mods.
+	Сохранения лежат в папке game\\user. Делайте копию перед повторной установкой и перед модами.
+Make a copy
+	Создать копию
+The copy is ready:\n{0}
+	Копия создана:\n{0}
+Restore from a copy…
+	Восстановить из копии…
+Open folder
+	Открыть папку
+Close the game to copy or restore saves.
+	Закройте игру, чтобы копировать и восстанавливать сохранения.
+Saved games
+	Сохранённые игры
+Nothing here yet
+	Пока пусто
+A save appears here after you save in the game for the first time.
+	Сохранение появится здесь после первого сохранения в игре.
+Show
+	Показать
+Copies
+	Копии
+No copies
+	Копий нет
+They are kept in the folder backups.
+	Они хранятся в папке backups.
+Copy of the saves (*.zip)|*.zip
+	Копия сохранений (*.zip)|*.zip
+Replace the current saves with the files from the copy?\nThe current saves go into a separate copy first.
+	Заменить текущие сохранения файлами из копии?\nТекущие сохранения сначала попадут в отдельную копию.
+This is not a copy of the saves: the archive has a forbidden path.
+	Это не копия сохранений: в архиве недопустимый путь.
+
+# Mods
+Files in the folder mods replace files of the game. The original files do not change.
+	Файлы из папки mods подменяют файлы игры. Оригинальные файлы не меняются.
+Files in the folder: {0}
+	Файлов в папке: {0}
+How to add a mod
+	Как добавить мод
+1. Repeat the path of the file
+	1. Повторите путь файла
+For example, replaced vehicles go to mods\\xbox360\\models\\cdimages\\vehicles.img.
+	Например, замена машин лежит в mods\\xbox360\\models\\cdimages\\vehicles.img.
+2. Turn on the mods folder
+	2. Включите папку модов
+The change works from the next start of the game.
+	Изменение подействует при следующем запуске игры.
+Only mods for the Xbox 360 fit
+	Подходят только моды для Xbox 360
+The .img and .rpf archives of the PC version are built differently, the game does not start with them.
+	Архивы .img и .rpf версии для ПК устроены иначе, игра с ними не запустится.
+
+# Help
+What to do if something goes wrong.
+	Что делать, если что-то пошло не так.
+Log of the last run
+	Журнал последнего запуска
+The reason of a crash is at the end of the file.
+	Причина сбоя записана в конце файла.
+Open
+	Открыть
+Build logs
+	Журналы сборки
+codegen.log, configure.log and build.log.
+	codegen.log, configure.log и build.log.
+Shader cache
+	Кэш шейдеров
+Clear it if the picture has errors after an update of the graphics driver.
+	Очистите его, если после обновления видеодрайвера появились ошибки в картинке.
+Clear
+	Очистить
+The shader cache is empty. The first run stutters until it fills again.
+	Кэш шейдеров очищен. Первый запуск будет с рывками, пока он не соберётся снова.
+Reset the settings
+	Сбросить настройки
+Back to the default values. Saves are not touched.
+	Вернуть значения по умолчанию. Сохранения не затрагиваются.
+Reset
+	Сбросить
+Keys in the game
+	Клавиши в игре
+All settings on top of the game, some of them work at once.
+	Все настройки поверх игры, часть из них действует сразу.
+Frame rate and technical details.
+	Частота кадров и отладочные сведения.
+Close the game.
+	Закрыть игру.
+Reset all settings of the game to the default values?
+	Вернуть все настройки игры по умолчанию?
+
+# About
+{0} {1} is an unofficial project for personal use.
+	{0} {1} — неофициальный проект для личного использования.
+They come only from your own disc image. Neither they nor the program built from them may be passed on.
+	Берутся только с вашего образа диска. Ни они, ни собранная из них программа не предназначены для распространения.
+Source code
+	Исходный код
+The launcher and the fixes, GPL-3.0.
+	Лаунчер и исправления, лицензия GPL-3.0.
+ReXGlue SDK (LAR-RXSDK 0.15 build)
+	ReXGlue SDK (сборка LAR-RXSDK 0.15)
+PowerPC recompiler and runtime. The licenses are in the folder sdk\\licenses.
+	Рекомпилятор PowerPC и среда выполнения. Лицензии лежат в папке sdk\\licenses.
+Licenses
+	Лицензии
+The structure of the project and the look of the launcher follow it.
+	Устройство проекта и внешний вид лаунчера взяты за образец.
+The fixes for more than 30 frames a second come from it.
+	Оттуда взяты исправления для частоты выше 30 кадров.
+Grand Theft Auto is a trademark of Take-Two Interactive. This project is not affiliated with Rockstar Games or Take-Two Interactive.
+	Grand Theft Auto — товарный знак Take-Two Interactive. Проект не связан с Rockstar Games и Take-Two Interactive.
+
+# Settings of the launcher
+Changes are saved at once in game\\liberty.toml and work from the next start of the game.
+	Изменения сохраняются сразу в game\\liberty.toml и действуют со следующего запуска игры.
+Language
+	Язык
+The language of the launcher.
+	Язык лаунчера.
+Same as Windows
+	Как в Windows
+Window
+	Окно
+Minimize when the game starts
+	Сворачивать при запуске игры
+The window comes back when the game closes.
+	Окно вернётся, когда игра закроется.
+Reset the settings of the game
+	Сбросить настройки игры
+Back to the default values.
+	Вернуть значения по умолчанию.
+On
+	Вкл.
+Off
+	Выкл.
+Not assigned
+	Не назначено
+Press a key…
+	Нажмите клавишу…
+Default
+	Сброс
+or
+	или
+LMB
+	ЛКМ
+RMB
+	ПКМ
+Mouse wheel
+	Колесо мыши
+Mouse 4
+	Мышь 4
+Mouse 5
+	Мышь 5
+Space
+	Пробел
+
+# Settings of the game
+Graphics
+	Графика
+Sound
+	Звук
+Controls
+	Управление
+Keyboard
+	Клавиатура
+Game
+	Игра
+Troubleshooting
+	Устранение неполадок
+Screen
+	Экран
+Screen mode
+	Режим экрана
+A borderless window on the whole screen or a normal window.
+	Окно без рамки во весь экран или обычное окно.
+Full screen
+	Во весь экран
+Window size
+	Размер окна
+Works in the window mode.
+	Действует в оконном режиме.
+Default (1280×720)
+	По умолчанию (1280×720)
+Monitor
+	Монитор
+The monitor for the game.
+	На каком мониторе открывать игру.
+Main
+	Основной
+Second
+	Второй
+Third
+	Третий
+Fourth
+	Четвёртый
+Vertical sync
+	Вертикальная синхронизация
+Removes tearing.
+	Убирает разрывы кадра.
+The game counts frames by the vertical sync of the console. Without it, the picture may stutter.
+	Игра отсчитывает кадры по вертикальной синхронизации консоли. Без неё возможны рывки.
+Keep the proportions
+	Сохранять пропорции
+Black bars instead of stretching on screens that are not 16:9.
+	Чёрные полосы вместо растягивания на экранах не 16:9.
+Quality
+	Качество
+Internal resolution
+	Внутреннее разрешение
+How much sharper the picture is drawn.
+	Во сколько раз чётче рисовать картинку.
+1× — 1280×720, as on the console
+	1× — 1280×720, как на консоли
+The most visible and the heaviest setting. If the frame rate is low, go back to 1×. Above 1×, a thin frame may appear around the radar.
+	Самая заметная и самая тяжёлая настройка. Если кадров не хватает, верните 1×. Выше 1× вокруг радара может появиться тонкая рамка.
+Anisotropic filtering
+	Анизотропная фильтрация
+Sharp roads and walls at a low angle.
+	Чёткость дорог и стен под острым углом.
+As the game decides
+	Как решит игра
+Turned off
+	Выключена
+Anti-aliasing
+	Сглаживание
+An extra FXAA filter over the picture.
+	Дополнительный фильтр FXAA поверх кадра.
+None
+	Выключено
+FXAA, stronger
+	FXAA, усиленное
+Output
+	Вывод
+Graphics API
+	Графический API
+What the game draws with.
+	Через что рисует игра.
+Automatic (Direct3D 12)
+	Автоматически (Direct3D 12)
+Build shaders in the background
+	Фоновая сборка шейдеров
+Less stutter when an effect appears for the first time.
+	Меньше рывков при первом появлении эффектов.
+While a shader is built, an object may be missing for a moment. Built shaders are kept on the disk.
+	Пока шейдер собирается, объект может на мгновение не появиться. Собранные шейдеры сохраняются на диск.
+Volume
+	Громкость
+Mute
+	Без звука
+Turns off all sound of the game.
+	Полностью отключает звук игры.
+Overall volume
+	Общая громкость
+The volume of the whole game.
+	Громкость всей игры.
+Silent in the background
+	Тишина в фоне
+No sound while the window of the game is not active.
+	Отключать звук, когда окно игры не активно.
+Stereo only
+	Только стерео
+Mix the surround sound into two channels.
+	Сводить многоканальный звук в два канала.
+Turn it on if voices are hard to hear in headphones.
+	Включите, если в наушниках плохо слышны голоса.
+Center channel
+	Центральный канал
+Voices on surround speakers.
+	Голоса на многоканальной акустике.
+Gamepad
+	Геймпад
+Vibration
+	Вибрация
+Recoil and collisions.
+	Отдача и столкновения.
+Dead zone of the left stick
+	Мёртвая зона левого стика
+Raise it if the character walks by itself.
+	Увеличьте, если персонаж идёт сам.
+Dead zone of the right stick
+	Мёртвая зона правого стика
+Raise it if the camera drifts.
+	Увеличьте, если камера плывёт сама.
+Gamepad in the background
+	Геймпад в фоне
+Accept buttons while the window of the game is not active.
+	Принимать нажатия, когда окно игры не активно.
+Keyboard and mouse
+	Клавиатура и мышь
+Play with the keyboard
+	Играть с клавиатуры
+Keys stand in for the buttons of a gamepad.
+	Клавиши заменяют кнопки геймпада.
+The keys are on the tab “Keyboard”.
+	Назначение клавиш — на вкладке «Клавиатура».
+Mouse moves the camera
+	Мышь управляет камерой
+The mouse stands in for the right stick.
+	Движение мыши заменяет правый стик.
+Mouse sensitivity
+	Чувствительность мыши
+How fast the camera turns.
+	Скорость поворота камеры.
+Console language
+	Язык консоли
+The game takes the language of its texts from the console.
+	Игра берёт язык текста из настроек консоли.
+The game for the Xbox 360 has no Russian of its own. On translated discs the Russian text usually stands in for English: keep English to see it.
+	У игры для Xbox 360 нет отдельного русского языка. На переведённых дисках русский текст обычно стоит вместо английского: чтобы видеть его, оставьте English.
+Mods folder
+	Папка модов
+Files in the folder mods replace files of the game.
+	Файлы из папки mods заменяют файлы игры.
+The files must have the format of the Xbox 360 version, mods for the PC do not fit.
+	Файлы должны быть в формате версии для Xbox 360, моды для ПК не подойдут.
+Diagnostics
+	Диагностика
+Log details
+	Подробность журнала
+Logs are in the folder game\\logs.
+	Журналы лежат в папке game\\logs.
+Warnings only
+	Только предупреждения
+Normal
+	Обычная
+Detailed
+	Подробная
+Read the picture back
+	Чтение кадра процессором
+Try it if reflections or phone photos are missing.
+	Попробуйте, если пропадают отражения или снимки телефона.
+Fast
+	Быстрое
+Full (slow)
+	Полное (медленно)
+Buffer emulation
+	Эмуляция буферов
+Try it if there are stripes or garbage on the screen.
+	Попробуйте, если на экране полосы или мусор.
+Automatic
+	Автоматически
+RTV (faster)
+	RTV (быстрее)
+ROV (more exact)
+	ROV (точнее)
+Keep built shaders between runs.
+	Хранить собранные шейдеры между запусками.
+Soft comparison of transparency
+	Мягкое сравнение прозрачности
+Removes flickering leaves and fences on NVIDIA cards.
+	Убирает мерцание листвы и сеток на картах NVIDIA.
+
+# Keys
+Movement
+	Движение
+Forward
+	Вперёд
+Left stick up
+	Левый стик вверх
+Back
+	Назад
+Left stick down
+	Левый стик вниз
+Left
+	Влево
+Left stick left
+	Левый стик влево
+Right
+	Вправо
+Left stick right
+	Левый стик вправо
+Run / confirm
+	Бег / подтвердить
+Button A
+	Кнопка A
+Jump / handbrake
+	Прыжок / ручной тормоз
+Button X
+	Кнопка X
+Crouch / horn
+	Присесть / сигнал
+Left stick press
+	Нажатие левого стика
+Actions
+	Действия
+Fire / gas
+	Огонь / газ
+Right trigger
+	Правый курок
+Aim / brake
+	Прицел / тормоз
+Left trigger
+	Левый курок
+Enter a vehicle
+	Сесть в машину
+Button Y
+	Кнопка Y
+Reload / back
+	Перезарядка / назад
+Button B
+	Кнопка B
+Cover
+	Укрытие
+Right bumper
+	Правый бампер
+Action
+	Действие
+Left bumper
+	Левый бампер
+Camera
+	Камера
+Camera up
+	Камера вверх
+Right stick up
+	Правый стик вверх
+Camera down
+	Камера вниз
+Right stick down
+	Правый стик вниз
+Camera left
+	Камера влево
+Right stick left
+	Правый стик влево
+Camera right
+	Камера вправо
+Right stick right
+	Правый стик вправо
+Look back
+	Взгляд назад
+Right stick press
+	Нажатие правого стика
+Change camera
+	Смена камеры
+Button Back
+	Кнопка Back
+Menu and phone
+	Меню и телефон
+Pause
+	Пауза
+Button Start
+	Кнопка Start
+Phone / up
+	Телефон / вверх
+D-pad up
+	Крестовина вверх
+Down
+	Вниз
+D-pad down
+	Крестовина вниз
+Previous weapon / left
+	Прошлое оружие / влево
+D-pad left
+	Крестовина влево
+Next weapon / right
+	Следующее оружие / вправо
+D-pad right
+	Крестовина вправо

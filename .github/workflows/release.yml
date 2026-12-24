@@ -1,0 +1,23 @@
+# A tag vX.Y.Z builds the launcher and publishes it. Every launcher finds the release and offers the update.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and pack
+        shell: powershell
+        run: .\launcher\package.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+      - name: Publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          gh release create $env:GITHUB_REF_NAME "out\LibertyRebuilt-$version.zip" --title "Liberty Rebuilt $version" --notes-file out\notes.md --verify-tag
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

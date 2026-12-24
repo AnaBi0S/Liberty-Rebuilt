@@ -1,0 +1,28 @@
+# Everything is ignored except the list below. The game, the code made from it, saves, the SDK and the tools
+# live in this folder too and must never be committed.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/README.ru.md
+!/CHANGELOG.md
+!/.github/
+!/docs/
+!/launcher/
+!/project/
+
+# C++ code made from the game's default.xex.
+/project/generated/
+/project/out/
+
+# A second guard for files that do not belong here in any folder.
+*.iso
+*.xex
+*.xexp
+*.img
+*.rpf
+*.exe
+*.dll
+*.log
+*.tmp
