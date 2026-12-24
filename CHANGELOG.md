@@ -2,6 +2,13 @@
 
 The section of a version is the text of its release.
 
+## 1.2.0
+
+- The launcher and a disc image are enough now: the installer downloads the SDK, the compiler, CMake and Ninja itself (about
+  260 MB, from the releases of these projects) and compares each archive with a known checksum. What is there already is
+  not downloaded again.
+- The folder can be moved or renamed: the next build notices it and starts anew.
+
 ## 1.1.0
 
 **New**

@@ -13,8 +13,8 @@ processor.
 
 ## What the launcher does
 
-- **Installation.** Checks the `.iso` image, extracts the files, translates the code and builds the game. You can stop and
-  continue later.
+- **Installation.** Checks the `.iso` image, downloads the build tools, extracts the files, translates the code and builds
+  the game. You can stop and continue later.
 - **Updates.** Finds new versions here on GitHub and installs them. If the fixes for the game have changed, it offers to
   rebuild the game.
 - **Settings.** Resolution and internal scale, full screen, sound, language, gamepad, keys.
@@ -29,7 +29,7 @@ The launcher speaks English and Russian.
 ## What you need
 
 - Windows 10 or 11, a graphics card with Direct3D 12, a processor with AVX2.
-- About 12 GB on the disk with the files of the build.
+- About 11 GB of free space for the installation, 8 GB of them stay in use.
 - An image of the disc for Xbox 360, Title ID `545407F2`. The region and the version do not matter in principle: the
   installer looks for the functions it needs in the code of your disc. **Only Media ID `4A53F9F6` has been played so far.**
   If you have another one, please [tell how it went](https://github.com/AnaBi0S/Liberty-Rebuilt/issues).
@@ -37,17 +37,25 @@ The launcher speaks English and Russian.
 ## Installation
 
 1. Download `LibertyRebuilt-….zip` from the [latest release](https://github.com/AnaBi0S/Liberty-Rebuilt/releases/latest)
-   and unpack it into a folder you can write to.
-2. Download the tools and unpack them next to the folder `launcher\`:
+   and unpack it into a folder you can write to, with a short path.
+2. Start `LibertyRebuilt.exe`, choose the disc image on the page “Install” and press the button.
 
-   | Archive | Where to |
-   |---|---|
-   | [LAR-RXSDK f1ac211f](https://github.com/mzzvxm/LAR-RXSDK/releases/download/sdk-f1ac211f20ba/lar-rxsdk-prebuilt-f1ac211f20ba-windows-x86_64-llvm-mingw-20261202.zip) | `sdk\`, so that `sdk\bin\rexglue.exe` exists |
-   | [llvm-mingw 20261202](https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip) | `tools\` |
-   | [CMake 4.4.4](https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-windows-x86_64.zip) | `tools\` |
-   | [Ninja 1.13.2](https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip) | `tools\ninja-1.13.2\` |
+That is all. The installer downloads the SDK and the build tools itself, about 260 MB, and compares each archive with a known
+checksum.
 
-3. Start `LibertyRebuilt.exe`, choose the image on the page “Install” and press the button.
+<details>
+<summary>Without a connection: unpack the tools by hand</summary>
+
+The installer downloads only what is missing. These archives can be unpacked next to the folder `launcher\` in advance:
+
+| Archive | Where to |
+|---|---|
+| [LAR-RXSDK f1ac211f](https://github.com/mzzvxm/LAR-RXSDK/releases/download/sdk-f1ac211f20ba/lar-rxsdk-prebuilt-f1ac211f20ba-windows-x86_64-llvm-mingw-20261202.zip) | `sdk\`, so that `sdk\bin\rexglue.exe` exists |
+| [llvm-mingw 20261202](https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip) | `tools\llvm-mingw-20261202\`, with `bin\` directly inside |
+| [CMake 4.4.4](https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-windows-x86_64.zip) | `tools\cmake-4.4.4\`, with `bin\` directly inside |
+| [Ninja 1.13.2](https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip) | `tools\ninja-1.13.2\` |
+
+</details>
 
 The program is not signed, so Windows may warn about it. You can build it yourself, the C# compiler is part of Windows:
 
@@ -69,7 +77,7 @@ the Media ID.
 |---|---|
 | `launcher\` | The launcher: C# and WPF, translations in `lang\`, scripts to build and pack it |
 | `project\` | The recompilation project: manifest, lists for the discs, fixes |
-| `sdk\`, `tools\` | SDK and tools, downloaded separately |
+| `sdk\`, `tools\` | SDK and tools, downloaded by the installer |
 | `game_files\`, `project\generated\`, `build\` | Files from the image and everything made from them |
 | `game\` | The built game, its settings `liberty.toml`, logs and saves |
 | `mods\`, `backups\`, `logs\`, `update\` | Mods, copies of saves, installation logs, a downloaded update |

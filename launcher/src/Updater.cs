@@ -67,7 +67,7 @@ namespace LibertyRebuilt
             worker.Start();
         }
 
-        static HttpWebRequest Ask(string url)
+        public static HttpWebRequest Ask(string url)
         {
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var request = (HttpWebRequest)WebRequest.Create(url);
@@ -108,7 +108,7 @@ namespace LibertyRebuilt
             Set(UpdateState.Ready);
         }
 
-        static string Hex(byte[] data) { return BitConverter.ToString(data).Replace("-", "").ToLowerInvariant(); }
+        public static string Hex(byte[] data) { return BitConverter.ToString(data).Replace("-", "").ToLowerInvariant(); }
 
         static bool Belongs(string path)
         {

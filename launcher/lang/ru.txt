@@ -165,8 +165,22 @@ Not installed yet.
 	Ещё не установлено.
 Check
 	Проверка
-Tools, free space and the disc image
-	Инструменты, свободное место и образ диска
+Free space and the disc image
+	Свободное место и образ диска
+Tools
+	Инструменты
+The SDK, the compiler and CMake, about 260 MB from GitHub
+	SDK, компилятор и CMake, около 260 МБ с GitHub
+Downloading {0}: {1} of {2}
+	Скачиваю {0}: {1} из {2}
+Unpacking {0}
+	Распаковываю {0}
+Could not download {0}: {1}
+	Не удалось скачать {0}: {1}
+The download of {0} is damaged. Try again.
+	Файл {0} скачался с ошибкой. Попробуйте ещё раз.
+The archive of {0} has other files than expected.
+	В архиве {0} не те файлы, которые ожидались.
 Game files
 	Файлы игры
 Extracting the contents of the image
@@ -191,10 +205,6 @@ Stopped. You can continue from the same place.
 	Остановлено. Продолжить можно с того же места.
 Error in the step “{0}”
 	Ошибка на этапе «{0}»
-The tools folder has no CMake, Ninja or llvm-mingw.
-	В папке tools нет CMake, Ninja или llvm-mingw.
-The sdk folder has no rexglue.exe.
-	В папке sdk нет rexglue.exe.
 The project folder has no {0}.
 	В папке project нет {0}.
 The image has no default.xex.

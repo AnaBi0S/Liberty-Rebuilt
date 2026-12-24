@@ -30,14 +30,11 @@ namespace LibertyRebuilt
         public static readonly string Backups = Path.Combine(Root, "backups");
         public static readonly string LauncherConfig = Path.Combine(Root, "launcher.toml");
 
-        // The first folder in tools\ whose name starts with the prefix (the folder name carries the version).
+        // The newest folder in tools\ whose name starts with the prefix and that has the file (the name carries the version).
         public static string Tool(string prefix, string sub)
         {
             if (!Directory.Exists(Tools)) return null;
-            string found = Directory.GetDirectories(Tools, prefix + "*").OrderByDescending(d => d).FirstOrDefault();
-            if (found == null) return null;
-            string full = Path.Combine(found, sub);
-            return File.Exists(full) ? full : null;
+            return Directory.GetDirectories(Tools, prefix + "*").OrderByDescending(d => d).Select(d => Path.Combine(d, sub)).FirstOrDefault(File.Exists);
         }
 
         public static string CMake { get { return Tool("cmake-", "bin\\cmake.exe"); } }
@@ -219,7 +216,8 @@ namespace LibertyRebuilt
     {
         public readonly List<InstallStep> Steps = new List<InstallStep>
         {
-            new InstallStep { Title = "Check", Detail = "Tools, free space and the disc image", Weight = 1 },
+            new InstallStep { Title = "Check", Detail = "Free space and the disc image", Weight = 1 },
+            new InstallStep { Title = "Tools", Detail = "The SDK, the compiler and CMake, about 260 MB from GitHub", Weight = 15 },
             new InstallStep { Title = "Game files", Detail = "Extracting the contents of the image", Weight = 12 },
             new InstallStep { Title = "Recompilation", Detail = "Translating the PowerPC code of default.xex into C++", Weight = 5 },
             new InstallStep { Title = "Build", Detail = "Compiling the program for Windows", Weight = 80 },
@@ -272,11 +270,12 @@ namespace LibertyRebuilt
             {
                 Directory.CreateDirectory(Paths.Logs);
                 Enter(current = 0); Check(iso);
-                Enter(current = 1); Extract(iso);
-                Enter(current = 2); Codegen();
-                Enter(current = 3); Compile(threads);
-                Enter(current = 4); Stage();
-                Steps[4].State = StepState.Done;
+                Enter(current = 1); Toolbox.Fetch(delegate(double part, string status) { Status = status; Report(1, part); }, () => cancel);
+                Enter(current = 2); Extract(iso);
+                Enter(current = 3); Codegen();
+                Enter(current = 4); Compile(threads);
+                Enter(current = 5); Stage();
+                Steps[5].State = StepState.Done;
                 Progress = 1; Status = L.T("Done. The game is installed.");
             }
             catch (OperationCanceledException) { Steps[current].State = StepState.Waiting; Status = L.T("Stopped. You can continue from the same place."); }
@@ -308,10 +307,8 @@ namespace LibertyRebuilt
 
         void Check(string iso)
         {
-            if (Paths.CMake == null || Paths.Ninja == null || Paths.Clang == null || Paths.Python == null) throw new FileNotFoundException(L.T("The tools folder has no CMake, Ninja or llvm-mingw."));
-            if (Paths.RexGlue == null) throw new FileNotFoundException(L.T("The sdk folder has no rexglue.exe."));
             if (!File.Exists(Path.Combine(Paths.Project, "liberty_manifest.toml"))) throw new FileNotFoundException(L.T("The project folder has no {0}.", "liberty_manifest.toml"));
-            long need = 3L << 30;
+            long need = (3L << 30) + Toolbox.Missing().Sum(p => p.Size) * 5;       // an archive and its files, which are 3.5 times as big
             XexInfo info;
             otherDisc = false;
             if (!string.IsNullOrEmpty(iso))
@@ -361,7 +358,7 @@ namespace LibertyRebuilt
                     {
                         clock.Restart();
                         Status = L.T("{0} of {1} · {2}", Human(done), Human(total), file);
-                        Report(1, (double)done / total);
+                        Report(2, (double)done / total);
                     }
                     return !cancel;
                 });
@@ -422,7 +419,7 @@ namespace LibertyRebuilt
                 var m = Regex.Match(line, @"phase\s+default\.xex: (\w+)");
                 if (!m.Success) return;
                 int at = Array.IndexOf(new[] { "Register", "Scan", "Discover", "GapFill", "Merge", "Validate", "Write" }, m.Groups[1].Value);
-                if (at >= 0 && Steps[2].State == StepState.Running) Report(2, (at + 1) / 8.0);
+                if (at >= 0 && Steps[3].State == StepState.Running) Report(3, (at + 1) / 8.0);
             });
             Status = L.T("Finding the functions for the fixes");
             Notify();
@@ -431,7 +428,9 @@ namespace LibertyRebuilt
 
         void Compile(int threads)
         {
-            string buildFile = Path.Combine(Paths.Build, "build.ninja");
+            string buildFile = Path.Combine(Paths.Build, "build.ninja"), cache = Path.Combine(Paths.Build, "CMakeCache.txt");
+            // CMake writes full paths, so after a move of the whole folder the build starts anew.
+            if (File.Exists(cache) && !File.ReadAllLines(cache).Contains("CMAKE_HOME_DIRECTORY:INTERNAL=" + Paths.Project.Replace('\\', '/'), StringComparer.OrdinalIgnoreCase)) Directory.Delete(Paths.Build, true);
             if (!File.Exists(buildFile))
             {
                 Status = L.T("Setting up CMake");
@@ -453,7 +452,7 @@ namespace LibertyRebuilt
                     left = L.T("File {0} of {1} · about {2} min left", done, total, minutes);
                 }
                 Status = left.Length > 0 ? left : L.T("File {0} of {1}", done, total);
-                Report(3, (double)done / total);
+                Report(4, (double)done / total);
             });
             if (unknownDisc) FindPointers(threads);
         }
